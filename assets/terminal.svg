@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="840" height="368" viewBox="0 0 840 368" role="img" aria-label="Subham Sangwan: AI/ML student and Apache open source contributor. 976 commits in 2026, 1309 all time, 225 pull requests, 125 merged.">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:15px;white-space:pre}
+.line{opacity:0;animation:show .01s forwards}
+@keyframes show{to{opacity:1}}
+.cursor{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+<defs><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#00D1FF"/><stop offset="1" stop-color="#79FF71"/></linearGradient></defs>
+<rect x="1" y="1" width="838" height="366" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+<rect x="1" y="1" width="838" height="3" rx="1.5" fill="url(#edge)"/>
+<circle cx="26" cy="26" r="6" fill="#FF5F56"/><circle cx="46" cy="26" r="6" fill="#FFBD2E"/><circle cx="66" cy="26" r="6" fill="#27C93F"/>
+<text x="420" y="31" fill="#8B949E" text-anchor="middle" style="font-size:13px">subham@github: ~</text>
+<line x1="1" y1="48" x2="839" y2="48" stroke="#21262D"/>
+<g class="line" style="animation-delay:0.3s"><text x="28" y="82" fill="#79FF71">$</text></g>
+<clipPath id="k0"><rect x="46.1" y="64" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4" calcMode="discrete" begin="0.3s" dur="0.36s" fill="freeze"/></rect></clipPath>
+<text x="46.1" y="82" fill="#E6EDF3" clip-path="url(#k0)">whoami</text>
+<g class="line" style="animation-delay:1.01s"><text x="28" y="110"><tspan fill="#E6EDF3">Subham Sangwan</tspan><tspan fill="#8B949E"> · third-year AI/ML student · Apache open source contributor</tspan></text></g>
+<g class="line" style="animation-delay:1.26s"><text x="28" y="138" fill="#79FF71">$</text></g>
+<clipPath id="k2"><rect x="46.1" y="120" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4;72.4;81.5;90.5;99.6;108.6;117.7;126.7" calcMode="discrete" begin="1.26s" dur="0.78s" fill="freeze"/></rect></clipPath>
+<text x="46.1" y="138" fill="#E6EDF3" clip-path="url(#k2)">cat stats.txt</text>
+<g class="line" style="animation-delay:2.3899999999999997s"><text x="28" y="166"><tspan fill="#8B949E">commits  </tspan><tspan fill="#F6C85F">976</tspan><tspan fill="#8B949E"> in 2026 · </tspan><tspan fill="#F6C85F">1,309</tspan><tspan fill="#8B949E"> all time</tspan></text></g>
+<g class="line" style="animation-delay:2.6399999999999997s"><text x="28" y="194"><tspan fill="#8B949E">PRs      </tspan><tspan fill="#00D1FF">225</tspan><tspan fill="#8B949E"> opened · </tspan><tspan fill="#79FF71">125</tspan><tspan fill="#8B949E"> merged</tspan></text></g>
+<g class="line" style="animation-delay:2.8899999999999997s"><text x="28" y="222" fill="#79FF71">$</text></g>
+<clipPath id="k5"><rect x="46.1" y="204" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4;72.4;81.5;90.5;99.6;108.6;117.7;126.7;135.8;144.8;153.9" calcMode="discrete" begin="2.8899999999999997s" dur="0.96s" fill="freeze"/></rect></clipPath>
+<text x="46.1" y="222" fill="#E6EDF3" clip-path="url(#k5)">ls ~/open-source</text>
+<g class="line" style="animation-delay:4.199999999999999s"><text x="28" y="250"><tspan fill="#D2A8FF">apache/airflow  apache/iggy  apache/polaris  apache/sedona</tspan><tspan fill="#8B949E">  +4 more</tspan></text></g>
+<g class="line" style="animation-delay:4.449999999999999s"><text x="28" y="278" fill="#79FF71">$</text></g>
+<clipPath id="k7"><rect x="46.1" y="260" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4;72.4;81.5;90.5;99.6;108.6" calcMode="discrete" begin="4.449999999999999s" dur="0.6599999999999999s" fill="freeze"/></rect></clipPath>
+<text x="46.1" y="278" fill="#E6EDF3" clip-path="url(#k7)">cat now.txt</text>
+<g class="line" style="animation-delay:5.459999999999999s"><text x="28" y="306"><tspan fill="#E6EDF3">Building ML apps end to end: data → model → API → UI</tspan></text></g>
+<g class="line" style="animation-delay:5.709999999999999s"><text x="28" y="334" fill="#79FF71">$</text><rect class="cursor" x="46.1" y="319" width="9" height="18" fill="#E6EDF3"/></g>
+</svg>

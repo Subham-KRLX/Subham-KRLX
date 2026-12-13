@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { renderTerminalCard } from './terminal-card.mjs';
 
 const login = process.env.GITHUB_LOGIN || 'Subham-KRLX';
 const token = process.env.GH_TOKEN;
@@ -64,20 +65,87 @@ const allTimeCommits = Object.values(commitsByYear).reduce(
   (total, period) => total + period.totalCommitContributions,
   0
 );
-const badge = [
-  '    <!-- yearly-commits:start -->',
-  `    <img src="https://img.shields.io/badge/${year}_Public_Commits-${currentYearCommits}-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="${currentYearCommits} public commit contributions in ${year}"/>`,
-  `    <img src="https://img.shields.io/badge/All_Time_Public_Commits-${allTimeCommits}-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="${allTimeCommits} all-time public commit contributions"/>`,
-  '    <!-- yearly-commits:end -->'
-].join('\n');
 
-const readmePath = new URL('../README.md', import.meta.url);
-const readme = await readFile(readmePath, 'utf8');
-const markerPattern = /    <!-- yearly-commits:start -->[\s\S]*?    <!-- yearly-commits:end -->/;
-
-if (!markerPattern.test(readme)) {
-  throw new Error('Yearly commit markers were not found in README.md');
+// Pull requests in public repositories, counted by the search API.
+async function countPullRequests(filter) {
+  const query = encodeURIComponent(`author:${login} is:public type:pr ${filter}`.trim());
+  const searchResponse = await fetch(`https://api.github.com/search/issues?q=${query}&per_page=1`, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'User-Agent': `${login}-profile-readme`
+    }
+  });
+  const searchPayload = await searchResponse.json();
+  if (!searchResponse.ok) {
+    throw new Error(`GitHub search failed for "${filter}": ${JSON.stringify(searchPayload)}`);
+  }
+  return searchPayload.total_count;
 }
 
-await writeFile(readmePath, readme.replace(markerPattern, badge));
-console.log(`Updated ${year} commits to ${currentYearCommits} and all-time commits to ${allTimeCommits}`);
+const pullRequests = await countPullRequests('');
+const mergedPullRequests = await countPullRequests('is:merged');
+
+const blocks = {
+  'yearly-commits': [
+    `    <img src="https://img.shields.io/badge/${year}_Public_Commits-${currentYearCommits}-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="${currentYearCommits} public commit contributions in ${year}"/>`,
+    `    <img src="https://img.shields.io/badge/All_Time_Public_Commits-${allTimeCommits}-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="${allTimeCommits} all-time public commit contributions"/>`
+  ],
+  'pull-requests': [
+    `    <img src="https://img.shields.io/badge/Public_PRs-${pullRequests}-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="${pullRequests} public pull requests"/>`,
+    `    <img src="https://img.shields.io/badge/Merged_PRs-${mergedPullRequests}-79FF71?style=for-the-badge&logo=git&logoColor=black" alt="${mergedPullRequests} merged pull requests"/>`
+  ]
+};
+
+const readmePath = new URL('../README.md', import.meta.url);
+let readme = await readFile(readmePath, 'utf8');
+for (const [name, lines] of Object.entries(blocks)) {
+  const markerPattern = new RegExp(`( *)<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`);
+  const match = readme.match(markerPattern);
+  if (!match) {
+    throw new Error(`${name} markers were not found in README.md`);
+  }
+  const indent = match[1];
+  const block = [`${indent}<!-- ${name}:start -->`, ...lines, `${indent}<!-- ${name}:end -->`].join('\n');
+  readme = readme.replace(markerPattern, () => block);
+}
+await writeFile(readmePath, readme);
+
+const assets = new URL('../assets/', import.meta.url);
+await mkdir(assets, { recursive: true });
+
+const card = renderTerminalCard({
+  year,
+  yearCommits: currentYearCommits,
+  allTimeCommits,
+  pullRequests,
+  mergedPullRequests
+});
+await writeFile(new URL('terminal.svg', assets), card);
+
+// The public trophy services come and go, so keep a copy in the repository.
+// If every service fails, the last saved copy stays in place.
+const trophyHosts = ['github-profile-trophy-five.vercel.app', 'github-trophy.vercel.app', 'github-trophies.vercel.app'];
+let trophiesSaved = false;
+for (const host of trophyHosts) {
+  try {
+    const trophyResponse = await fetch(`https://${host}/?username=${login}&theme=radical&no-frame=true&margin-w=20&row=1&column=4`, {
+      signal: AbortSignal.timeout(30000)
+    });
+    const trophies = await trophyResponse.text();
+    if (trophyResponse.ok && trophies.trimStart().startsWith('<svg') && trophies.includes('Commits')) {
+      await writeFile(new URL('trophies.svg', assets), trophies);
+      trophiesSaved = true;
+      console.log(`Saved trophies from ${host}`);
+      break;
+    }
+    console.warn(`Trophies from ${host} looked wrong (status ${trophyResponse.status})`);
+  } catch (error) {
+    console.warn(`Trophies from ${host} failed: ${error.message}`);
+  }
+}
+if (!trophiesSaved) {
+  console.warn('Every trophy service failed, keeping the saved trophies');
+}
+
+console.log(`Updated ${year} commits to ${currentYearCommits}, all-time commits to ${allTimeCommits}, PRs to ${pullRequests} (${mergedPullRequests} merged)`);

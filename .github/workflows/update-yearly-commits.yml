@@ -1,4 +1,4 @@
-name: Update yearly commit count
+name: Update profile stats
 
 on:
   schedule:
@@ -20,20 +20,20 @@ jobs:
         with:
           node-version: 20
 
-      - name: Refresh yearly commit count
+      - name: Refresh stats, terminal card and trophies
         run: node scripts/update-yearly-commits.mjs
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_LOGIN: Subham-KRLX
 
-      - name: Commit updated badge
+      - name: Commit updated stats
         run: |
           if git diff --quiet; then
-            echo "Commit count is already current"
+            echo "Profile stats are already current"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "Update yearly commit count"
+          git add README.md assets/terminal.svg assets/trophies.svg
+          git commit -m "Update profile stats"
           git push

@@ -5,15 +5,18 @@
   
   <p align="center">
     <strong>Open Source Impact</strong><br/><br/>
-    <img src="https://img.shields.io/badge/2026_Public_Commits-776-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="776 public commit contributions in 2026"/>
-    <img src="https://img.shields.io/badge/All_Time_Public_Commits-1109-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="1109 all-time public commit contributions"/>
+    <!-- yearly-commits:start -->
+    <img src="https://img.shields.io/badge/2026_Public_Commits-976-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="976 public commit contributions in 2026"/>
+    <img src="https://img.shields.io/badge/All_Time_Public_Commits-1309-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="1309 all-time public commit contributions"/>
     <!-- yearly-commits:end -->
-    <img src="https://img.shields.io/badge/Public_PRs-197-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="197 public pull requests"/>
-    <img src="https://img.shields.io/badge/Merged_PRs-104-79FF71?style=for-the-badge&logo=git&logoColor=black" alt="104 merged pull requests"/>
+    <!-- pull-requests:start -->
+    <img src="https://img.shields.io/badge/Public_PRs-225-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="225 public pull requests"/>
+    <img src="https://img.shields.io/badge/Merged_PRs-125-79FF71?style=for-the-badge&logo=git&logoColor=black" alt="125 merged pull requests"/>
+    <!-- pull-requests:end -->
   </p>
   <!-- GitHub trophies -->
   <div style="margin-top: 10px;">
-    <img src="https://github-profile-trophy-rust.vercel.app/?username=Subham-KRLX&theme=radical&no-frame=true&margin-w=20&row=1&column=4" alt="GitHub Trophies"/>
+    <img src="assets/trophies.svg" alt="GitHub Trophies"/>
   </div>
 </div>
 
@@ -74,14 +77,23 @@
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&height=2&customColorList=1,00d1ff,79ff71" width="100%" />
 
+<h2 align="center" style="margin: 40px 0 25px;">💻 Terminal</h2>
+<p align="center">
+  <img src="assets/terminal.svg" width="90%" alt="Subham Sangwan: third-year AI/ML student and Apache open source contributor"/>
+</p>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&height=2&customColorList=1,00d1ff,79ff71" width="100%" />
+
 <h2 align="center" style="margin: 40px 0 25px;">🔭 Open Source Work</h2>
 <div align="center" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 1000px; margin: 0 auto;">
-  <a href="https://github.com/microsoft/vscode-cpptools"><img src="https://img.shields.io/badge/VS_Code_CPP-1572B6?style=for-the-badge&logo=visual-studio-code&logoColor=white" alt="VS Code C++"/></a>
+  <a href="https://github.com/microsoft/vscode-cpptools"><img src="https://img.shields.io/badge/VS_Code_CPP-1572B6?style=for-the-badge&logo=cplusplus&logoColor=white" alt="VS Code C++"/></a>
   <a href="https://github.com/scribe-org/Scribe-iOS"><img src="https://img.shields.io/badge/Scribe_iOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Scribe iOS"/></a>
   <a href="https://github.com/apache/sedona"><img src="https://img.shields.io/badge/Apache_Sedona-D22128?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Sedona"/></a>
-  <a href="https://github.com/nst-sdc/VS-code-Extension"><img src="https://img.shields.io/badge/NST_Extension-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white" alt="NST VS Code Extension"/></a>
+  <a href="https://github.com/nst-sdc/StackMate"><img src="https://img.shields.io/badge/NST_StackMate-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="NST StackMate"/></a>
   <a href="https://github.com/apache/airflow"><img src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=for-the-badge&logo=apache-airflow&logoColor=white" alt="Apache Airflow"/></a>
-  <a href="https://github.com/microsoft/MIEngine"><img src="https://img.shields.io/badge/MS_MIEngine-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Microsoft MIEngine"/></a>
+  <a href="https://github.com/apache/iggy"><img src="https://img.shields.io/badge/Apache_Iggy-F28C28?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Iggy"/></a>
+  <a href="https://github.com/apache/polaris"><img src="https://img.shields.io/badge/Apache_Polaris-5B5FC7?style=for-the-badge&logo=apache&logoColor=white" alt="Apache Polaris"/></a>
+  <a href="https://github.com/microsoft/MIEngine"><img src="https://img.shields.io/badge/MS_MIEngine-0078D4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Microsoft MIEngine"/></a>
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&height=2&customColorList=1,00d1ff,79ff71" width="100%" />
