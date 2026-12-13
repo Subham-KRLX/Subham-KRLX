@@ -35,6 +35,8 @@ export function renderTerminalCard({
   allTimeCommits,
   pullRequests,
   mergedPullRequests,
+  issues,
+  closedIssues,
   sinceYear,
   repositories,
   languages
@@ -65,7 +67,9 @@ export function renderTerminalCard({
     { label: 'GitHub', value: [[`since ${sinceYear}`, colors.text], [' · ', colors.muted], [number(repositories), colors.yellow], [' repos', colors.muted]] },
     { label: 'Commits', value: [[number(yearCommits), colors.yellow], [` in ${year}`, colors.muted], [' · ', colors.muted], [number(allTimeCommits), colors.yellow], [' all time', colors.muted]] },
     { label: 'PRs', value: [[number(pullRequests), colors.blue], [' opened', colors.muted], [' · ', colors.muted], [number(mergedPullRequests), colors.prompt], [' merged', colors.muted]] },
+    { label: 'Issues', value: [[number(issues), colors.blue], [' opened', colors.muted], [' · ', colors.muted], [number(closedIssues), colors.prompt], [' closed', colors.muted]] },
     { label: 'Apache', value: [['airflow', colors.purple], [' · ', colors.muted], ['iggy', colors.purple], [' · ', colors.muted], ['polaris', colors.purple], [' · ', colors.muted], ['sedona', colors.purple]] },
+    { label: 'Microsoft', value: [['vscode-cpptools', colors.purple], [' · ', colors.muted], ['MIEngine', colors.purple]] },
     { label: 'Languages', bar: true },
     { legend: true },
     { palette: true }

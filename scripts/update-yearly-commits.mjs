@@ -86,6 +86,26 @@ async function countPullRequests(filter) {
 const pullRequests = await countPullRequests('');
 const mergedPullRequests = await countPullRequests('is:merged');
 
+// Issues in public repositories, counted the same way.
+async function countIssues(filter) {
+  const query = encodeURIComponent(`author:${login} is:public type:issue ${filter}`.trim());
+  const searchResponse = await fetch(`https://api.github.com/search/issues?q=${query}&per_page=1`, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'User-Agent': `${login}-profile-readme`
+    }
+  });
+  const searchPayload = await searchResponse.json();
+  if (!searchResponse.ok) {
+    throw new Error(`GitHub search failed for issues "${filter}": ${JSON.stringify(searchPayload)}`);
+  }
+  return searchPayload.total_count;
+}
+
+const issues = await countIssues('');
+const closedIssues = await countIssues('is:closed');
+
 const blocks = {
   'yearly-commits': [
     `    <img src="https://img.shields.io/badge/${year}_Public_Commits-${currentYearCommits}-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="${currentYearCommits} public commit contributions in ${year}"/>`,
@@ -166,7 +186,9 @@ const card = renderTerminalCard({
   yearCommits: currentYearCommits,
   allTimeCommits,
   pullRequests,
-  mergedPullRequests
+  mergedPullRequests,
+  issues,
+  closedIssues
 });
 await writeFile(new URL('terminal.svg', assets), card);
 
