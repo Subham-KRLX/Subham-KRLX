@@ -1,33 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="840" height="368" viewBox="0 0 840 368" role="img" aria-label="Subham Sangwan: AI/ML student and Apache open source contributor. 977 commits in 2026, 1310 all time, 225 pull requests, 125 merged.">
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="840" height="428" viewBox="0 0 840 428" role="img" aria-label="Subham Sangwan, third-year AI/ML student and Apache open source contributor. 977 commits in 2026, 1310 all time, 225 pull requests, 125 merged.">
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:15px;white-space:pre}
+.label{font-weight:700}
+.small{font-size:13px}
 .line{opacity:0;animation:show .01s forwards}
 @keyframes show{to{opacity:1}}
 .cursor{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 </style>
 <defs><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#00D1FF"/><stop offset="1" stop-color="#79FF71"/></linearGradient></defs>
-<rect x="1" y="1" width="838" height="366" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
-<rect x="1" y="1" width="838" height="3" rx="1.5" fill="url(#edge)"/>
+<rect x="1" y="1" width="838" height="426" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+<rect x="12" y="1" width="816" height="3" fill="url(#edge)"/>
 <circle cx="26" cy="26" r="6" fill="#FF5F56"/><circle cx="46" cy="26" r="6" fill="#FFBD2E"/><circle cx="66" cy="26" r="6" fill="#27C93F"/>
 <text x="420" y="31" fill="#8B949E" text-anchor="middle" style="font-size:13px">subham@github: ~</text>
 <line x1="1" y1="48" x2="839" y2="48" stroke="#21262D"/>
-<g class="line" style="animation-delay:0.3s"><text x="28" y="82" fill="#79FF71">$</text></g>
-<clipPath id="k0"><rect x="46.1" y="64" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4" calcMode="discrete" begin="0.3s" dur="0.36s" fill="freeze"/></rect></clipPath>
-<text x="46.1" y="82" fill="#E6EDF3" clip-path="url(#k0)">whoami</text>
-<g class="line" style="animation-delay:1.01s"><text x="28" y="110"><tspan fill="#E6EDF3">Subham Sangwan</tspan><tspan fill="#8B949E"> · third-year AI/ML student · Apache open source contributor</tspan></text></g>
-<g class="line" style="animation-delay:1.26s"><text x="28" y="138" fill="#79FF71">$</text></g>
-<clipPath id="k2"><rect x="46.1" y="120" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4;72.4;81.5;90.5;99.6;108.6;117.7;126.7" calcMode="discrete" begin="1.26s" dur="0.78s" fill="freeze"/></rect></clipPath>
-<text x="46.1" y="138" fill="#E6EDF3" clip-path="url(#k2)">cat stats.txt</text>
-<g class="line" style="animation-delay:2.3899999999999997s"><text x="28" y="166"><tspan fill="#8B949E">commits  </tspan><tspan fill="#F6C85F">977</tspan><tspan fill="#8B949E"> in 2026 · </tspan><tspan fill="#F6C85F">1,310</tspan><tspan fill="#8B949E"> all time</tspan></text></g>
-<g class="line" style="animation-delay:2.6399999999999997s"><text x="28" y="194"><tspan fill="#8B949E">PRs      </tspan><tspan fill="#00D1FF">225</tspan><tspan fill="#8B949E"> opened · </tspan><tspan fill="#79FF71">125</tspan><tspan fill="#8B949E"> merged</tspan></text></g>
-<g class="line" style="animation-delay:2.8899999999999997s"><text x="28" y="222" fill="#79FF71">$</text></g>
-<clipPath id="k5"><rect x="46.1" y="204" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4;72.4;81.5;90.5;99.6;108.6;117.7;126.7;135.8;144.8;153.9" calcMode="discrete" begin="2.8899999999999997s" dur="0.96s" fill="freeze"/></rect></clipPath>
-<text x="46.1" y="222" fill="#E6EDF3" clip-path="url(#k5)">ls ~/open-source</text>
-<g class="line" style="animation-delay:4.199999999999999s"><text x="28" y="250"><tspan fill="#D2A8FF">apache/airflow  apache/iggy  apache/polaris  apache/sedona</tspan><tspan fill="#8B949E">  +4 more</tspan></text></g>
-<g class="line" style="animation-delay:4.449999999999999s"><text x="28" y="278" fill="#79FF71">$</text></g>
-<clipPath id="k7"><rect x="46.1" y="260" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4;72.4;81.5;90.5;99.6;108.6" calcMode="discrete" begin="4.449999999999999s" dur="0.6599999999999999s" fill="freeze"/></rect></clipPath>
-<text x="46.1" y="278" fill="#E6EDF3" clip-path="url(#k7)">cat now.txt</text>
-<g class="line" style="animation-delay:5.459999999999999s"><text x="28" y="306"><tspan fill="#E6EDF3">Building ML apps end to end: data → model → API → UI</tspan></text></g>
-<g class="line" style="animation-delay:5.709999999999999s"><text x="28" y="334" fill="#79FF71">$</text><rect class="cursor" x="46.1" y="319" width="9" height="18" fill="#E6EDF3"/></g>
+<g class="line" style="animation-delay:0.30s"><text x="28" y="82" fill="#79FF71">$</text></g>
+<clipPath id="typed"><rect x="46.1" y="64" width="0" height="24"><animate attributeName="width" values="0.0;9.1;18.1;27.2;36.2;45.3;54.3;63.4;72.4;81.5" calcMode="discrete" begin="0.3s" dur="0.56s" fill="freeze"/></rect></clipPath>
+<text x="46.1" y="82" fill="#E6EDF3" clip-path="url(#typed)">neofetch</text>
+<g class="line" style="animation-delay:1.41s"><text x="28" y="118"><tspan fill="#00D1FF">subham</tspan><tspan fill="#8B949E">@</tspan><tspan fill="#79FF71">github</tspan></text></g>
+<g class="line" style="animation-delay:1.55s"><text x="28" y="142"><tspan fill="#30363D">─────────────</tspan></text></g>
+<g class="line" style="animation-delay:1.69s"><text x="28" y="166" fill="#00D1FF" class="label">Role</text><text x="138" y="166"><tspan fill="#E6EDF3">third-year AI/ML student</tspan></text></g>
+<g class="line" style="animation-delay:1.83s"><text x="28" y="190" fill="#00D1FF" class="label">Focus</text><text x="138" y="190"><tspan fill="#E6EDF3">Apache open source</tspan><tspan fill="#8B949E"> · </tspan><tspan fill="#E6EDF3">ML apps end to end</tspan></text></g>
+<g class="line" style="animation-delay:1.97s"><text x="28" y="214" fill="#00D1FF" class="label">GitHub</text><text x="138" y="214"><tspan fill="#E6EDF3">since 2024</tspan><tspan fill="#8B949E"> · </tspan><tspan fill="#F6C85F">93</tspan><tspan fill="#8B949E"> repos</tspan></text></g>
+<g class="line" style="animation-delay:2.11s"><text x="28" y="238" fill="#00D1FF" class="label">Commits</text><text x="138" y="238"><tspan fill="#F6C85F">977</tspan><tspan fill="#8B949E"> in 2026</tspan><tspan fill="#8B949E"> · </tspan><tspan fill="#F6C85F">1,310</tspan><tspan fill="#8B949E"> all time</tspan></text></g>
+<g class="line" style="animation-delay:2.25s"><text x="28" y="262" fill="#00D1FF" class="label">PRs</text><text x="138" y="262"><tspan fill="#00D1FF">225</tspan><tspan fill="#8B949E"> opened</tspan><tspan fill="#8B949E"> · </tspan><tspan fill="#79FF71">125</tspan><tspan fill="#8B949E"> merged</tspan></text></g>
+<g class="line" style="animation-delay:2.39s"><text x="28" y="286" fill="#00D1FF" class="label">Apache</text><text x="138" y="286"><tspan fill="#D2A8FF">airflow</tspan><tspan fill="#8B949E"> · </tspan><tspan fill="#D2A8FF">iggy</tspan><tspan fill="#8B949E"> · </tspan><tspan fill="#D2A8FF">polaris</tspan><tspan fill="#8B949E"> · </tspan><tspan fill="#D2A8FF">sedona</tspan></text></g>
+<g class="line" style="animation-delay:2.53s"><text x="28" y="310" fill="#00D1FF" class="label">Languages</text><clipPath id="bar"><rect x="138" y="299" width="658" height="10" rx="5"/></clipPath><rect x="138" y="299" width="658" height="10" rx="5" fill="#21262D"/><g clip-path="url(#bar)"><rect x="138.0" y="299" width="0" height="10" fill="#f1e05a"><animate attributeName="width" from="0" to="305.0" begin="2.63s" dur="0.5s" fill="freeze"/></rect><rect x="443.0" y="299" width="0" height="10" fill="#3178c6"><animate attributeName="width" from="0" to="142.1" begin="2.63s" dur="0.5s" fill="freeze"/></rect><rect x="585.1" y="299" width="0" height="10" fill="#663399"><animate attributeName="width" from="0" to="100.3" begin="2.63s" dur="0.5s" fill="freeze"/></rect><rect x="685.3" y="299" width="0" height="10" fill="#e34c26"><animate attributeName="width" from="0" to="67.6" begin="2.63s" dur="0.5s" fill="freeze"/></rect></g></g>
+<g class="line" style="animation-delay:2.67s"><circle cx="142.0" cy="329" r="4" fill="#f1e05a"/><text x="151.0" y="334" class="small"><tspan fill="#E6EDF3">JavaScript</tspan><tspan fill="#8B949E"> 46%</tspan></text><circle cx="280.9" cy="329" r="4" fill="#3178c6"/><text x="289.9" y="334" class="small"><tspan fill="#E6EDF3">TypeScript</tspan><tspan fill="#8B949E"> 22%</tspan></text><circle cx="419.8" cy="329" r="4" fill="#663399"/><text x="428.8" y="334" class="small"><tspan fill="#E6EDF3">CSS</tspan><tspan fill="#8B949E"> 15%</tspan></text><circle cx="503.7" cy="329" r="4" fill="#e34c26"/><text x="512.8" y="334" class="small"><tspan fill="#E6EDF3">HTML</tspan><tspan fill="#8B949E"> 10%</tspan></text></g>
+<g class="line" style="animation-delay:2.81s"><rect x="28" y="352" width="22" height="14" rx="2" fill="#FF5F56"/><rect x="54" y="352" width="22" height="14" rx="2" fill="#FFBD2E"/><rect x="80" y="352" width="22" height="14" rx="2" fill="#27C93F"/><rect x="106" y="352" width="22" height="14" rx="2" fill="#00D1FF"/><rect x="132" y="352" width="22" height="14" rx="2" fill="#79FF71"/><rect x="158" y="352" width="22" height="14" rx="2" fill="#D2A8FF"/><rect x="184" y="352" width="22" height="14" rx="2" fill="#F6C85F"/><rect x="210" y="352" width="22" height="14" rx="2" fill="#E6EDF3"/></g>
+<g class="line" style="animation-delay:3.15s"><text x="28" y="398" fill="#79FF71">$</text><rect class="cursor" x="46.1" y="383" width="9" height="18" fill="#E6EDF3"/></g>
 </svg>

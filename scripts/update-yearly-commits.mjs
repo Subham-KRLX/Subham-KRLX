@@ -114,8 +114,55 @@ await writeFile(readmePath, readme);
 const assets = new URL('../assets/', import.meta.url);
 await mkdir(assets, { recursive: true });
 
+// Language mix across public repositories you own, by code size.
+const languageResponse = await fetch('https://api.github.com/graphql', {
+  method: 'POST',
+  headers: {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json',
+    'User-Agent': `${login}-profile-readme`
+  },
+  body: JSON.stringify({
+    query: `
+      query($login: String!) {
+        user(login: $login) {
+          repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
+            nodes {
+              languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+                edges { size node { name color } }
+              }
+            }
+          }
+        }
+      }
+    `,
+    variables: { login }
+  })
+});
+const languagePayload = await languageResponse.json();
+if (!languageResponse.ok || languagePayload.errors) {
+  throw new Error(`GitHub language request failed: ${JSON.stringify(languagePayload.errors || languagePayload)}`);
+}
+const languageSizes = new Map();
+for (const repository of languagePayload.data.user.repositories.nodes) {
+  for (const { size, node } of repository.languages.edges) {
+    const current = languageSizes.get(node.name) || { size: 0, color: node.color || '#8B949E' };
+    current.size += size;
+    languageSizes.set(node.name, current);
+  }
+}
+const totalLanguageSize = [...languageSizes.values()].reduce((total, language) => total + language.size, 0);
+const languages = [...languageSizes.entries()]
+  .sort((a, b) => b[1].size - a[1].size)
+  .slice(0, 4)
+  .map(([name, language]) => ({ name, color: language.color, percent: (100 * language.size) / totalLanguageSize }));
+
 const card = renderTerminalCard({
   year,
+  sinceYear: startYear,
+  repositories: userPayload.public_repos,
+  languages,
   yearCommits: currentYearCommits,
   allTimeCommits,
   pullRequests,
