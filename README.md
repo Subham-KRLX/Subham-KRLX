@@ -6,8 +6,8 @@
   <p align="center">
     <strong>Open Source Impact</strong><br/><br/>
     <!-- yearly-commits:start -->
-    <img src="https://img.shields.io/badge/2026_Public_Commits-976-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="976 public commit contributions in 2026"/>
-    <img src="https://img.shields.io/badge/All_Time_Public_Commits-1309-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="1309 all-time public commit contributions"/>
+    <img src="https://img.shields.io/badge/2026_Public_Commits-977-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="977 public commit contributions in 2026"/>
+    <img src="https://img.shields.io/badge/All_Time_Public_Commits-1310-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="1310 all-time public commit contributions"/>
     <!-- yearly-commits:end -->
     <!-- pull-requests:start -->
     <img src="https://img.shields.io/badge/Public_PRs-225-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="225 public pull requests"/>
