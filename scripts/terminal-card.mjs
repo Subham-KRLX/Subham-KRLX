@@ -39,7 +39,9 @@ export function renderTerminalCard({
   closedIssues,
   sinceYear,
   repositories,
-  languages
+  languages,
+  contributedLanguages,
+  otherContributedLanguages
 }) {
   const number = (value) => Number(value).toLocaleString('en-US');
   const body = [];
@@ -70,8 +72,11 @@ export function renderTerminalCard({
     { label: 'Issues', value: [[number(issues), colors.blue], [' opened', colors.muted], [' · ', colors.muted], [number(closedIssues), colors.prompt], [' closed', colors.muted]] },
     { label: 'Apache', value: [['airflow', colors.purple], [' · ', colors.muted], ['iggy', colors.purple], [' · ', colors.muted], ['polaris', colors.purple], [' · ', colors.muted], ['sedona', colors.purple]] },
     { label: 'Microsoft', value: [['vscode-cpptools', colors.purple], [' · ', colors.muted], ['MIEngine', colors.purple]] },
-    { label: 'Languages', bar: true },
-    { legend: true },
+    { label: 'Languages', bar: languages, id: 'own' },
+    { legend: languages },
+    { label: 'Contributed', bar: contributedLanguages, id: 'contributed' },
+    { legend: contributedLanguages },
+    ...(otherContributedLanguages.length ? [{ more: otherContributedLanguages }] : []),
     { palette: true }
   ];
 
@@ -86,27 +91,29 @@ export function renderTerminalCard({
       if (line.bar) {
         const barWidth = WIDTH - INFO_LEFT - LABEL_WIDTH - 44;
         let x = INFO_LEFT + LABEL_WIDTH;
-        const segments = languages.map((language) => {
+        const segments = line.bar.map((language) => {
           const width = Math.max(2, (language.percent / 100) * barWidth);
           const segment = `<rect x="${x.toFixed(1)}" y="${y - 11}" width="0" height="10" fill="${language.color}">` +
             `<animate attributeName="width" from="0" to="${width.toFixed(1)}" begin="${(time + 0.1).toFixed(2)}s" dur="0.5s" fill="freeze"/></rect>`;
           x += width;
           return segment;
         });
-        content = label + `<clipPath id="bar"><rect x="${INFO_LEFT + LABEL_WIDTH}" y="${y - 11}" width="${barWidth}" height="10" rx="5"/></clipPath>` +
+        content = label + `<clipPath id="bar-${line.id}"><rect x="${INFO_LEFT + LABEL_WIDTH}" y="${y - 11}" width="${barWidth}" height="10" rx="5"/></clipPath>` +
           `<rect x="${INFO_LEFT + LABEL_WIDTH}" y="${y - 11}" width="${barWidth}" height="10" rx="5" fill="#21262D"/>` +
-          `<g clip-path="url(#bar)">${segments.join('')}</g>`;
+          `<g clip-path="url(#bar-${line.id})">${segments.join('')}</g>`;
       } else {
         content = label + `<text x="${INFO_LEFT + LABEL_WIDTH}" y="${y}">${spans(line.value)}</text>`;
       }
     } else if (line.legend) {
       let x = INFO_LEFT + LABEL_WIDTH;
-      content = languages.map((language) => {
+      content = line.legend.map((language) => {
         const item = `<circle cx="${(x + 4).toFixed(1)}" cy="${y - 5}" r="4" fill="${language.color}"/>` +
           `<text x="${(x + 13).toFixed(1)}" y="${y}" class="small">${spans([[language.name, colors.text], [` ${Math.round(language.percent)}%`, colors.muted]])}</text>`;
         x += 13 + (language.name.length + ` ${Math.round(language.percent)}%`.length) * 7.85 + 16;
         return item;
       }).join('');
+    } else if (line.more) {
+      content = `<text x="${INFO_LEFT + LABEL_WIDTH}" y="${y}" class="small">${spans([['also ', colors.muted], [line.more.join(' · '), colors.text]])}</text>`;
     } else if (line.palette) {
       const palette = ['#FF5F56', '#FFBD2E', '#27C93F', '#00D1FF', '#79FF71', '#D2A8FF', '#F6C85F', '#E6EDF3'];
       content = palette.map((color, swatch) => `<rect x="${INFO_LEFT + swatch * 26}" y="${y - 6}" width="22" height="14" rx="2" fill="${color}"/>`).join('');

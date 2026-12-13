@@ -178,11 +178,76 @@ const languages = [...languageSizes.entries()]
   .slice(0, 4)
   .map(([name, language]) => ({ name, color: language.color, percent: (100 * language.size) / totalLanguageSize }));
 
+// Languages used in merged pull requests to other people's public repositories,
+// by lines changed in each file type.
+const codeLanguages = {
+  '.py': ['Python', '#3572A5'],
+  '.js': ['JavaScript', '#F1E05A'], '.jsx': ['JavaScript', '#F1E05A'], '.mjs': ['JavaScript', '#F1E05A'], '.cjs': ['JavaScript', '#F1E05A'],
+  '.ts': ['TypeScript', '#3178C6'], '.tsx': ['TypeScript', '#3178C6'],
+  '.java': ['Java', '#B07219'], '.kt': ['Kotlin', '#A97BFF'], '.scala': ['Scala', '#C22D40'],
+  '.cs': ['C#', '#178600'], '.go': ['Go', '#00ADD8'], '.rs': ['Rust', '#DEA584'],
+  '.cpp': ['C++', '#F34B7D'], '.cc': ['C++', '#F34B7D'], '.hpp': ['C++', '#F34B7D'], '.h': ['C++', '#F34B7D'], '.c': ['C', '#555555'],
+  '.swift': ['Swift', '#F05138'], '.dart': ['Dart', '#00B4AB'], '.rb': ['Ruby', '#701516'],
+  '.css': ['CSS', '#663399'], '.scss': ['CSS', '#663399'], '.html': ['HTML', '#E34C26'],
+  '.sh': ['Shell', '#89E051'], '.sql': ['SQL', '#E38C00']
+};
+const contributedSizes = new Map();
+let cursor = null;
+do {
+  const prResponse = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'User-Agent': `${login}-profile-readme`
+    },
+    body: JSON.stringify({
+      query: `
+        query($search: String!, $cursor: String) {
+          search(query: $search, type: ISSUE, first: 50, after: $cursor) {
+            pageInfo { hasNextPage endCursor }
+            nodes { ... on PullRequest { files(first: 100) { nodes { path additions deletions } } } }
+          }
+        }
+      `,
+      variables: { search: `author:${login} is:pr is:merged is:public -user:${login}`, cursor }
+    })
+  });
+  const prPayload = await prResponse.json();
+  if (!prResponse.ok || prPayload.errors) {
+    throw new Error(`GitHub pull request files request failed: ${JSON.stringify(prPayload.errors || prPayload)}`);
+  }
+  const search = prPayload.data.search;
+  for (const pullRequest of search.nodes) {
+    for (const file of pullRequest.files?.nodes || []) {
+      const dot = file.path.lastIndexOf('.');
+      const language = dot === -1 ? null : codeLanguages[file.path.slice(dot).toLowerCase()];
+      if (!language) {
+        continue;
+      }
+      const [name, color] = language;
+      const current = contributedSizes.get(name) || { size: 0, color };
+      current.size += file.additions + file.deletions;
+      contributedSizes.set(name, current);
+    }
+  }
+  cursor = search.pageInfo.hasNextPage ? search.pageInfo.endCursor : null;
+} while (cursor);
+const totalContributedSize = [...contributedSizes.values()].reduce((total, language) => total + language.size, 0);
+const contributedRanking = [...contributedSizes.entries()]
+  .sort((a, b) => b[1].size - a[1].size)
+  .map(([name, language]) => ({ name, color: language.color, percent: (100 * language.size) / totalContributedSize }));
+const contributedLanguages = contributedRanking.slice(0, 4);
+const otherContributedLanguages = contributedRanking.slice(4).map((language) => language.name);
+
 const card = renderTerminalCard({
   year,
   sinceYear: startYear,
   repositories: userPayload.public_repos,
   languages,
+  contributedLanguages,
+  otherContributedLanguages,
   yearCommits: currentYearCommits,
   allTimeCommits,
   pullRequests,
