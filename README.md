@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/All_Time_Public_Commits-1411-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="1411 all-time public commit contributions"/>
     <!-- yearly-commits:end -->
     <!-- pull-requests:start -->
-    <img src="https://img.shields.io/badge/Public_PRs-233-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="233 public pull requests"/>
+    <img src="https://img.shields.io/badge/Public_PRs-235-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="235 public pull requests"/>
     <img src="https://img.shields.io/badge/Merged_PRs-133-79FF71?style=for-the-badge&logo=git&logoColor=black" alt="133 merged pull requests"/>
     <!-- pull-requests:end -->
   </p>
