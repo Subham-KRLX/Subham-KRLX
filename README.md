@@ -6,12 +6,12 @@
   <p align="center">
     <strong>Open Source Impact</strong><br/><br/>
     <!-- yearly-commits:start -->
-    <img src="https://img.shields.io/badge/2026_Public_Commits-1078-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="1078 public commit contributions in 2026"/>
-    <img src="https://img.shields.io/badge/All_Time_Public_Commits-1411-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="1411 all-time public commit contributions"/>
+    <img src="https://img.shields.io/badge/2026_Public_Commits-1079-F6C85F?style=for-the-badge&logo=git&logoColor=black" alt="1079 public commit contributions in 2026"/>
+    <img src="https://img.shields.io/badge/All_Time_Public_Commits-1412-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="1412 all-time public commit contributions"/>
     <!-- yearly-commits:end -->
     <!-- pull-requests:start -->
-    <img src="https://img.shields.io/badge/Public_PRs-235-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="235 public pull requests"/>
-    <img src="https://img.shields.io/badge/Merged_PRs-133-79FF71?style=for-the-badge&logo=git&logoColor=black" alt="133 merged pull requests"/>
+    <img src="https://img.shields.io/badge/Public_PRs-238-00D1FF?style=for-the-badge&logo=github&logoColor=white" alt="238 public pull requests"/>
+    <img src="https://img.shields.io/badge/Merged_PRs-134-79FF71?style=for-the-badge&logo=git&logoColor=black" alt="134 merged pull requests"/>
     <!-- pull-requests:end -->
   </p>
   <!-- GitHub trophies -->
